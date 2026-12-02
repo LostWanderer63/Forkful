@@ -163,6 +163,31 @@ S3 setup:
 
 ## Deploying to AWS
 
+### Option A: single EC2 instance with Docker Compose (what the live demo uses)
+
+The app and PostgreSQL run as two containers on one instance (`docker-compose.yml`).
+
+```bash
+# on the instance (Amazon Linux 2023)
+sudo dnf install -y docker git && sudo systemctl enable --now docker
+sudo mkdir -p /usr/local/lib/docker/cli-plugins
+sudo curl -SL https://github.com/docker/compose/releases/latest/download/docker-compose-linux-x86_64 -o /usr/local/lib/docker/cli-plugins/docker-compose
+sudo chmod +x /usr/local/lib/docker/cli-plugins/docker-compose
+git clone https://github.com/LostWanderer63/Forkful.git && cd Forkful
+cat > .env <<'ENV'
+POSTGRES_PASSWORD=<random>
+JWT_SECRET=<64+ random characters>
+ADMIN_EMAIL=admin@example.com
+ADMIN_PASSWORD=<strong password>
+ENV
+sudo docker compose up -d --build
+sudo docker compose exec app node src/database/seed.js --force   # optional demo data (resets the DB)
+```
+
+Open port 80 in the instance's security group. To update: `git pull && sudo docker compose up -d --build`.
+
+### Option B: Elastic Beanstalk + RDS
+
 A simple, production-ready setup: **Elastic Beanstalk** (app) + **RDS PostgreSQL** (database) + **S3** (images).
 
 1. **RDS** — create a PostgreSQL instance; note the endpoint. Allow inbound 5432 from the Beanstalk security group.
