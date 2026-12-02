@@ -155,8 +155,8 @@ Design notes:
 S3 setup:
 
 1. Create a bucket (e.g. `forkful-images`) in your region.
-2. Allow public reads for images — either a bucket policy for `s3:GetObject` on `arn:aws:s3:::forkful-images/*`, or keep the bucket private behind CloudFront and set `AWS_S3_PUBLIC_URL`.
-3. Give the app `s3:PutObject` and `s3:DeleteObject` — through an IAM role on EC2 / Elastic Beanstalk (preferred) or `AWS_ACCESS_KEY_ID` / `AWS_SECRET_ACCESS_KEY`.
+2. Allow public reads for images only — a bucket policy for `s3:GetObject` on `arn:aws:s3:::forkful-images/recipes/*` and `arn:aws:s3:::forkful-images/avatars/*` (listing the bucket stays private). Or keep the bucket private behind CloudFront and set `AWS_S3_PUBLIC_URL`.
+3. Give the app `s3:PutObject` and `s3:DeleteObject`. Preferred: create an IAM role for EC2 and attach it to the instance (EC2 → Actions → Security → Modify IAM role). The AWS SDK picks up the role automatically, so no access keys are stored anywhere. Access keys (`AWS_ACCESS_KEY_ID` / `AWS_SECRET_ACCESS_KEY`) also work but are not needed on EC2.
 4. Set `AWS_REGION` and `AWS_S3_BUCKET` in the environment.
 
 ---
