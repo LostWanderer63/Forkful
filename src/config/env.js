@@ -16,6 +16,7 @@ const env = {
   jwtSecret: process.env.JWT_SECRET || (isTest ? 'test-secret' : undefined),
   jwtExpiresIn: process.env.JWT_EXPIRES_IN || '7d',
   requireUserApproval: process.env.REQUIRE_USER_APPROVAL === 'true',
+  httpsOnly: process.env.HTTPS_ONLY === 'true',
 
   aws: {
     region: process.env.AWS_REGION || 'ap-south-1',

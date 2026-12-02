@@ -18,8 +18,10 @@ app.use(helmet({
     directives: {
       ...helmet.contentSecurityPolicy.getDefaultDirectives(),
       'img-src': ["'self'", 'data:', 'blob:', 'https:'],
+      'upgrade-insecure-requests': env.httpsOnly ? [] : null,
     },
   },
+  strictTransportSecurity: env.httpsOnly,
 }));
 app.use(compression());
 app.use(cors({ origin: env.corsOrigin === '*' ? true : env.corsOrigin.split(',') }));
