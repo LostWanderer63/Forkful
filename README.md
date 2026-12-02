@@ -184,7 +184,15 @@ sudo docker compose up -d --build
 sudo docker compose exec app node src/database/seed.js --force   # optional demo data (resets the DB)
 ```
 
-Open port 80 in the instance's security group. To update: `git pull && sudo docker compose up -d --build`.
+Caddy sits in front of the app. With no `SITE_ADDRESS` it serves plain HTTP on port 80. For HTTPS, add to `.env`:
+
+```
+SITE_ADDRESS=3-25-152-249.sslip.io   # or your own domain pointing at the instance
+HTTPS_ONLY=true
+```
+
+Caddy then gets and renews a Let's Encrypt certificate automatically (no domain purchase needed with sslip.io).
+Open ports 80 and 443 in the instance's security group. To update: `git pull && sudo docker compose up -d --build`.
 
 ### Option B: Elastic Beanstalk + RDS
 
